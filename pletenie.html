@@ -223,11 +223,11 @@ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"
 const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 let L=[],i=0,playing=false,gap=null,step='start';
 const voice=$('#voice'),music=$('#music');
-const TRACKS=6;
+const TRACKS=4;
 let musicOn=true,queue=[],track=0;
 function nextTrack(){
   if(!queue.length){queue=[...Array(TRACKS)].map((_,k)=>k+1).sort(()=>Math.random()-.5);if(queue[0]===track)queue.push(queue.shift())}
-  track=queue.shift();music.src='audio/music-'+track+'.mp3';
+  track=queue.shift();music.src='audio/lofi-'+track+'.mp3';
 }
 nextTrack();
 music.onended=()=>{nextTrack();music.play().catch(()=>{})};
